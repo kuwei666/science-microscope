@@ -772,7 +772,7 @@
       btn({ action: 'export-json', label: '下载数据 JSON', icon: '', variant: 'quiet' }) +
       '</div></section>' +
       '<footer class="report-foot"><p>《科学显微镜：看见真相》V0.3.2 大众科普版 · 互动科普作品</p>' +
-      '<p class="report-authors">作者：魏少恒、张涵（共同作品，最终排序与分工以两位作者确认为准）</p>' +
+      '<p class="report-authors">共同作者：魏少恒、张涵</p>' +
       '<p>这是用于理解机制的理想化模型，不是工程仿真或实测。各关的“想知道为什么？”里有详细假设与参数、来源和授权说明。</p>' +
       '<div class="report-foot-actions">' + btn({ action: 'go-cover', label: '回到封面', icon: 'arrow-left', variant: 'quiet' }) +
       btn({ action: 'open-about', label: '资料与制作说明', icon: 'info', variant: 'quiet' }) +
@@ -800,7 +800,7 @@
       '<div class="cover-cta">' + btn({ action: 'start', id: 'startBtn', label: label, icon: 'arrow-right', className: 'btn-hero' }) + '</div>' +
       '<p class="cover-note">' + note + '</p>' +
       (hasProgress ? '<button type="button" class="text-btn cover-restart" data-action="open-restart">重新开始</button>' : '') +
-      '<p class="cover-authors">作者：魏少恒、张涵 <span>共同作品，最终排序与分工以两位作者确认为准</span></p>' +
+      '<p class="cover-authors">共同作者：魏少恒、张涵</p>' +
       '</div>' +
       '<div class="cover-foot"><span>往下看，不如动手试一试。</span><span>无需登录 · 可离线游玩</span></div>' +
       '</div>';
@@ -1465,19 +1465,19 @@
     return '<div class="sheet-inner about-sheet">' + sheetHead('资料与制作说明', '怎样核实，又是怎样做出来的。') +
       '<div class="sheet-scroll">' +
       '<p class="sheet-lead">《科学显微镜：看见真相》V0.3.2 大众科普版是围绕日常错觉设计的互动科普作品。三个实验的所有模型数值都由本地公式实时计算；展示的是模拟，不是实测。</p>' +
-      '<h3>作者署名（预留）</h3>' +
-      '<p>魏少恒、张涵。共同作品，最终排序与分工以两位作者确认为准。</p>' +
+      '<h3>作者署名</h3>' +
+      '<p>共同作者：魏少恒、张涵。</p>' +
       '<h3>科学依据（访问并核对：2026-12-25）</h3>' +
       '<ol class="about-source-list">' + list + '</ol>' +
       '<h3>AI 辅助创作说明（展示摘要）</h3>' +
       '<p><b>创作者</b>完成主题选择、需求提出、逐轮反馈与最终取舍。<b>AI 工具</b>参与策划、科学审阅、独立设计评审及编程开发，包括代码、图形与动画、界面文案、测试、文档与打包。完整创作记录与正式声明另行保存，按申报要求如实提供。</p>' +
-      '<p>科学文献与官方科普页面的内容和数值已逐项核对，并在“科学依据”中注明链接；若与原始论文或官方原文有出入，应以原始来源为准。作品没有使用真实的传播量、评论或用户统计数据，也没有把模拟画面或模拟结果说成实拍、实测，没有声称做过真人试玩。提交前的事实、授权和措辞由创作者作最终确认。</p>' +
+      '<p>科学文献与官方科普页面的内容和数值已逐项核对，并在“科学依据”中注明链接；若与原始论文或官方原文有出入，应以原始来源为准。作品没有使用真实的传播量、评论或用户统计数据，也没有把模拟画面或模拟结果说成实拍、实测，两位共同作者已自行试玩，尚未开展独立用户测试。提交前的事实、授权和措辞由创作者作最终确认。</p>' +
       '<h3>第三方素材与授权</h3>' +
       '<ul><li>图标：Lucide 图标库（ISC License）。详见 <code>docs/THIRD_PARTY.md</code> 与 <code>assets/icons-LICENSE-lucide.txt</code>。</li>' +
       '<li>字体：Noto Sans SC / Noto Serif SC 的子集，依 SIL Open Font License 1.1 使用；许可见 <code>assets/fonts/OFL.txt</code>，重建方法见 <code>tools/build_fonts.py</code>。</li>' +
       '<li>本作中的车轮、汽车、房间、传感器、月亮取景、城市、无人机等图形均为代码自绘，没有使用外部照片、视频或第三方插图。</li></ul>' +
       '<h3>数据与边界</h3>' +
-      '<p>每关的“想知道为什么？”里列了假设、公式、参数和全部来源链接。所有数值是机制模型的结果，不代表任意真实房间、相机或人体；请把它当作理解原理的放大镜，而不是实测证书。本版没有做实体设备或真人试玩；交互检查来自桌面浏览器与 Android 尺寸触屏仿真的自动化测试。</p>' +
+      '<p>每关的“想知道为什么？”里列了假设、公式、参数和全部来源链接。所有数值是机制模型的结果，不代表任意真实房间、相机或人体；请把它当作理解原理的放大镜，而不是实测证书。两位共同作者已自行试玩，尚未开展独立用户测试或实体物理测量。交互自动化检查来自桌面浏览器与 Android 尺寸触屏仿真。</p>' +
       '</div><footer class="sheet-footer"><span class="sheet-footer-note">可离线游玩 · 无需登录</span>' +
       '<button type="button" class="btn btn-primary sheet-primary" data-action="close-dialog">知道了' + I('arrow-right') + '</button></footer></div>';
   }
