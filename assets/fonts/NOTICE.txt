@@ -1,0 +1,10 @@
+Noto Sans SC (subset, used via the CSS alias "SM Sans")
+Copyright © 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name "Source".
+
+Noto Serif SC (subset, used via the CSS alias "SM Serif")
+Copyright © 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name "Source".
+
+The two .woff2 files are glyph subsets made for this work from the Noto Sans SC
+and Noto Serif SC variable fonts installed on this machine (fontTools/pyftsubset).
+They are distributed as Modified Versions under the SIL Open Font License 1.1.
+The full license text is in OFL.txt in this folder.
