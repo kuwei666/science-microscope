@@ -21,6 +21,7 @@
   var toastTimer = 0;
   var lastAnnounced = '';
   var speechActive = false;
+  var speechEpoch = 0;
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -846,6 +847,27 @@
     return !!(window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function');
   }
 
+  // 每个屏幕按视觉顺序读一遍；同一句完整文本即使同时出现在标题、
+  // 正文或交互提示中，也只进入这次朗读队列一次。保留小数点和数字。
+  function narrationOnce(parts) {
+    var seen = Object.create(null);
+    var out = [];
+    parts.filter(Boolean).forEach(function (part) {
+      var lines = String(part).split(/\r?\n+/);
+      lines.forEach(function (line) {
+        var sentences = line.match(/[^。！？!?；;]+[。！？!?；;]*/g) || [];
+        sentences.forEach(function (sentence) {
+          var text = sentence.replace(/\s+/g, ' ').trim();
+          var key = text.replace(/[\s。！？!?；;，,、：:“”"'‘’]/g, '');
+          if (!key || seen[key]) return;
+          seen[key] = true;
+          out.push(/[。！？!?；;]$/.test(text) ? text : text + '。');
+        });
+      });
+    });
+    return out.join(' ');
+  }
+
   function currentNarration() {
     if (state.route === 'report') {
       var rp = [];
@@ -853,19 +875,19 @@
       if (rt) rp.push(rt.innerText || rt.textContent);
       var rl = document.querySelector('.report-hero .lead');
       if (rl) rp.push(rl.textContent);
-      rp = rp.concat(C.TAKEAWAYS);
-      return rp.join('。');
+      return narrationOnce(rp.concat(C.TAKEAWAYS));
     }
     if (state.route !== 'play') return '科学显微镜，看见真相。点击开始探索。';
     if (currentStep().kind === 'evidence') {
       var card = document.querySelector('.evidence-card');
       var evt = document.querySelector('#screenTitle');
       var evLead = document.querySelector('.evidence-intro .lead');
-      return [evt && evt.textContent, evLead && evLead.textContent, card && card.innerText].filter(Boolean).join('。').replace(/\s+/g, ' ');
+      return narrationOnce([evt && evt.textContent, evLead && evLead.textContent, card && card.innerText]);
     }
-    var title = document.querySelector('#screenTitle');
+    // .story-main 已经包含 h1#screenTitle，不能额外拼接一次标题。
     var main = document.querySelector('.story-main');
-    return [title && title.textContent, main && main.innerText].filter(Boolean).join('。').replace(/\s+/g, ' ');
+    var title = document.querySelector('#screenTitle');
+    return narrationOnce([main ? main.innerText : title && title.textContent]);
   }
 
   function updateReadButtons() {
@@ -879,6 +901,7 @@
 
   function stopSpeech() {
     if (!speechActive) return;
+    speechEpoch++;
     speechActive = false;
     try { window.speechSynthesis.cancel(); } catch (err) {}
     updateReadButtons();
@@ -892,6 +915,7 @@
     if (speechActive) { stopSpeech(); return; }
     var text = currentNarration();
     if (!text) { toast('这一屏还没有可读的文字。'); return; }
+    var epoch = ++speechEpoch;
     try {
       window.speechSynthesis.cancel();
       var u = new window.SpeechSynthesisUtterance(text);
@@ -902,8 +926,14 @@
       for (var i = 0; i < voices.length; i++) {
         if (/^zh/i.test(voices[i].lang || '')) { u.voice = voices[i]; break; }
       }
-      u.onend = function () { speechActive = false; updateReadButtons(); };
-      u.onerror = function () { speechActive = false; updateReadButtons(); };
+      var finish = function () {
+        // 已停止或来自上一幕的旧回调，不允许影响新一轮朗读。
+        if (epoch !== speechEpoch) return;
+        speechActive = false;
+        updateReadButtons();
+      };
+      u.onend = finish;
+      u.onerror = finish;
       speechActive = true;
       updateReadButtons();
       window.speechSynthesis.speak(u);
