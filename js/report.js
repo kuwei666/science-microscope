@@ -161,7 +161,7 @@
       '<main><p class="eyebrow">我的真相档案 · V0.3.2</p><h1>三份证据，<br>三种看见真相的方法。</h1>' +
       '<p class="lead">这份报告不是标准答案的截图。它记录了你亲手切换的变量、观察到的对比，以及模型实时计算出来的结果。</p>' +
       '<div class="meta"><span>完成 ' + completedCount + ' / 3 站</span><span>生成于 ' + genText + '</span><span>无需联网 · 可直接打印</span></div>' +
-      '<p class="authors">作者：魏少恒、张涵（共同作品，最终排序与分工以两位作者确认为准）</p>' +
+      '<p class="authors">共同作者：魏少恒、张涵</p>' +
       '<section class="cards">' + cardsHtml + '</section>' +
       '<section class="takeaways-export"><p class="eyebrow">带走三句话</p><h2>一次被看见的错觉，<br>三句以后也用得上的话。</h2><ol>' + ts + '</ol></section>' +
       '<section class="method"><h3>这些数字从哪里来？</h3>' +
